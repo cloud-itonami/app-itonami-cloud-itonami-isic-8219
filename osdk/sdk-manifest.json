@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-821-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8219",
+  "ontologySha256": "a14493220bca688f54d946d416fdb931a2a00c0d8196c393946375b604546221",
+  "ontologyMetadataSha256": "399802b58947620a02d52cea36dbe6340c0075d87e11290c916e0a72ba5dd5c1",
+  "sdkTreeSha256": "46ca459f545af5fd55e41aacd641e6c87109a9fb6de5569f6d3ec56e8209c4df",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4d7a4d5d7345271a89df7b9abbad2406a65a996448d469cad04af57e68a726d0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "80cc4a26f2c6343d32bf3e3e4d09bbfd5703ac1d626df8196cdc492570847524"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ab776bf2b550080f0accd5cf3e878711d5f72384bc5e49affdc5ace0b6d11e14"
+    },
+    {
+      "path": "sdk/ontology/actions/assignScheduleSlot.ts",
+      "sha256": "cc7610ed38f5abd3e9618d63785a7f8ca6b5c2843098e53eb9e634e00a217ae9"
+    },
+    {
+      "path": "sdk/ontology/actions/completeServiceJob.ts",
+      "sha256": "b37e11db1a3243621317714378258a6d5aacd76f1b75e016198a26c35312bc1c"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateSupplyOrder.ts",
+      "sha256": "6aeeaccd12534eeea95145527fd29b8ac5678c2b151541863924471ea84d4747"
+    },
+    {
+      "path": "sdk/ontology/actions/flagConfidentialityConcern.ts",
+      "sha256": "5212972500c95db64b4b23fcfde71240ab80a78716bfa4cae94a755380cc60c1"
+    },
+    {
+      "path": "sdk/ontology/actions/stageRoboticsOperation.ts",
+      "sha256": "7d5f6c5beefea157a48b44004455cb058fb9bd6b8b45671e617a5974f985e282"
+    },
+    {
+      "path": "sdk/ontology/actions/submitServiceJob.ts",
+      "sha256": "067553bd0316a2d8c5ca4c278dd82984f0719c1f97aafd7a421ae694ebe672b2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "eca1fadd770a8709dd2ba4a4cd619555e8a09f6e23703dbf26490592c4980d47"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e8916690ad0ae0a0b8bdb70be2da39cb6606c2a317b61350f2a7dd451af33be1"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "b03257be6d6aaa060480a253c00b96dd794ae2a180a77136119712f9081929f7"
+    },
+    {
+      "path": "sdk/ontology/objects/DocumentPreparationScope.ts",
+      "sha256": "31e60e3ce37b34848500f00e15a932e7a75beac0364fbef4569c2cb4f2432d45"
+    },
+    {
+      "path": "sdk/ontology/objects/RoboticsStagingRecord.ts",
+      "sha256": "97e9eb56b438e313ea050adb72530a5df341967c4c30e28ccc7fb85707decd8a"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceJob.ts",
+      "sha256": "0ae625b9051c350f5abaa33b8698c258da3e874fe1ca6d308c3bafd63e226309"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceSchedule.ts",
+      "sha256": "c773f25fa2a9bb400ad0a84974f1bf519bac090905ebe3cfe1a7c93a4f17e383"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "ce780a0dbab3545e940d5e720fe3e92ae4f16a87bb828b58bd983e47895fefb0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
