@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceJob } from './ServiceJob.js';
+import type { Isic8219SchemeEntry } from './Isic8219SchemeEntry.js';
+import type { Isic8219CrosswalkEdge } from './Isic8219CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceSchedule {
+export namespace Isic8219ConceptNode {
   export type PropertyKeys =
-    | 'assignedEquipmentId'
-    | 'assignedOperatorId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRecurring'
-    | 'jobId'
-    | 'scheduleId'
-    | 'slotEnd'
-    | 'slotStart'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentJob: $SingleLinkAccessor<ServiceJob>;
+    readonly crosswalkEdges: Isic8219CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8219SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedEquipmentId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assignedEquipmentId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssignedOperatorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedOperatorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace ServiceSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsRecurring'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isRecurring: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slotEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotStart'
+     *   display name: 'SchemeEntryId'
      */
-    readonly slotStart: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace ServiceSchedule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceSchedule, ServiceSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8219ConceptNode, Isic8219ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceSchedule.Props = keyof ServiceSchedule.Props,
-  > = $Osdk.Instance<ServiceSchedule, OPTIONS, K>;
+    K extends keyof Isic8219ConceptNode.Props = keyof Isic8219ConceptNode.Props,
+  > = $Osdk.Instance<Isic8219ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceSchedule.Props = keyof ServiceSchedule.Props,
+    K extends keyof Isic8219ConceptNode.Props = keyof Isic8219ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceSchedule extends $ObjectTypeDefinition {
+export interface Isic8219ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isic8219ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceSchedule.ObjectSet;
-    props: ServiceSchedule.Props;
-    linksType: ServiceSchedule.Links;
-    strictProps: ServiceSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'ServiceSchedule';
-    description: 'A time-slot allocation for a service job on a specific equipment or operator, coordinating workflow sequencing.';
-    displayName: 'Service Schedule';
+    objectSet: Isic8219ConceptNode.ObjectSet;
+    props: Isic8219ConceptNode.Props;
+    linksType: Isic8219ConceptNode.Links;
+    strictProps: Isic8219ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic8219ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-8219 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentJob: $ObjectMetadata.Link<ServiceJob, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic8219CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8219SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedEquipmentId'
+       *   display name: 'CanonicalLabel'
        */
-      assignedEquipmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssignedOperatorId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedOperatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRecurring'
+       *   display name: 'HierarchyDepth'
        */
-      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'ParentConceptCode'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      slotEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotStart'
+       *   display name: 'SchemeEntryId'
        */
-      slotStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceSchedule';
+    rid: 'ri.Isic8219ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceSchedule = {
+export const Isic8219ConceptNode = {
   type: 'object',
-  apiName: 'ServiceSchedule',
+  apiName: 'Isic8219ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceSchedule',
+    rid: 'ri.Isic8219ConceptNode',
   },
-} satisfies ServiceSchedule & { internalDoNotUseMetadata: { rid: string } } as ServiceSchedule;
+} satisfies Isic8219ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic8219ConceptNode;
