@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceJob } from './ServiceJob.js';
+import type { Isic8219ConceptNode } from './Isic8219ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RoboticsStagingRecord {
+export namespace Isic8219CrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'equipmentId'
-    | 'errorCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'operatorId'
-    | 'stagedAt'
-    | 'stagingId'
-    | 'throughputRate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentJob: $SingleLinkAccessor<ServiceJob>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8219ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,21 +58,15 @@ export namespace RoboticsStagingRecord {
     /**
      *   property status: active
      *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ErrorCount'
-     */
-    readonly errorCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -82,33 +82,33 @@ export namespace RoboticsStagingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'MappingRelation'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StagedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stagedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StagingId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly stagingId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThroughputRate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly throughputRate: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace RoboticsStagingRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RoboticsStagingRecord, RoboticsStagingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8219CrosswalkEdge, Isic8219CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoboticsStagingRecord.Props = keyof RoboticsStagingRecord.Props,
-  > = $Osdk.Instance<RoboticsStagingRecord, OPTIONS, K>;
+    K extends keyof Isic8219CrosswalkEdge.Props = keyof Isic8219CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8219CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoboticsStagingRecord.Props = keyof RoboticsStagingRecord.Props,
+    K extends keyof Isic8219CrosswalkEdge.Props = keyof Isic8219CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RoboticsStagingRecord extends $ObjectTypeDefinition {
+export interface Isic8219CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RoboticsStagingRecord';
-  primaryKeyApiName: 'stagingId';
+  apiName: 'Isic8219CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RoboticsStagingRecord.ObjectSet;
-    props: RoboticsStagingRecord.Props;
-    linksType: RoboticsStagingRecord.Links;
-    strictProps: RoboticsStagingRecord.StrictProps;
-    requiredProps: 'stagingId';
-    apiName: 'RoboticsStagingRecord';
-    description: 'A record of robotic-assisted photocopying, printing, or finishing operations staged for a service job, including equipment state and throughput metrics.';
-    displayName: 'Robotics Staging Record';
+    objectSet: Isic8219CrosswalkEdge.ObjectSet;
+    props: Isic8219CrosswalkEdge.Props;
+    linksType: Isic8219CrosswalkEdge.Links;
+    strictProps: Isic8219CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8219CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8219 concepts to external registries.';
+    displayName: 'ISIC-8219 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,24 +160,30 @@ export interface RoboticsStagingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentJob: $ObjectMetadata.Link<ServiceJob, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic8219ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stagingId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +193,15 @@ export interface RoboticsStagingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ErrorCount'
-       */
-      errorCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +217,33 @@ export interface RoboticsStagingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'MappingRelation'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StagedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      stagedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StagingId'
+       *   display name: 'TargetConceptCode'
        */
-      stagingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThroughputRate'
+       *   display name: 'TargetSchemeCode'
        */
-      throughputRate: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface RoboticsStagingRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RoboticsStagingRecord';
+    rid: 'ri.Isic8219CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'stagingId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RoboticsStagingRecord = {
+export const Isic8219CrosswalkEdge = {
   type: 'object',
-  apiName: 'RoboticsStagingRecord',
+  apiName: 'Isic8219CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stagingId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RoboticsStagingRecord',
+    rid: 'ri.Isic8219CrosswalkEdge',
   },
-} satisfies RoboticsStagingRecord & { internalDoNotUseMetadata: { rid: string } } as RoboticsStagingRecord;
+} satisfies Isic8219CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8219CrosswalkEdge;
